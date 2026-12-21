@@ -14,24 +14,18 @@ const NINE = "9".charCodeAt(0);
  */
 export function parse(formula: string): [a: number, b: number] {
     /*
-     * Only CSS whitespace is trimmed: `String#trim` also removes characters
-     * such as U+000B, U+00A0 and U+FEFF, which are not whitespace in CSS and
-     * make the formula invalid, as they do inside it (see `skipWhitespace`).
+     * Trim only CSS whitespace: `String#trim` also strips U+000B, U+00A0 and
+     * U+FEFF, which make the formula invalid here as they do inside it.
      */
-    /*
-     * Scan in from both ends instead of using a trimming regex, whose
-     * trailing alternative backtracks quadratically on long interior
-     * whitespace runs (e.g. "2n" + " ".repeat(40000) + "+1").
-     */
-    let start = 0;
+    let begin = 0;
     let end = formula.length;
-    while (start < end && whitespace.has(formula.charCodeAt(start))) {
-        start++;
+    while (begin < end && whitespace.has(formula.charCodeAt(begin))) {
+        begin++;
     }
-    while (end > start && whitespace.has(formula.charCodeAt(end - 1))) {
+    while (end > begin && whitespace.has(formula.charCodeAt(end - 1))) {
         end--;
     }
-    formula = formula.slice(start, end).toLowerCase();
+    formula = formula.slice(begin, end).toLowerCase();
 
     switch (formula) {
         case "even": {
