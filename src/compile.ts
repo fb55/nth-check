@@ -1,9 +1,9 @@
-import * as boolbase from "boolbase";
+import { falseFunc, trueFunc } from "boolbase";
 
 /**
  * Returns a function that checks if an elements index matches the given rule
  * highly optimized to return the fastest solution.
- * @param parsed A tuple [a, b], as returned by `parse`.
+ * @param parsed - A tuple [a, b], as returned by `parse`.
  * @returns A highly optimized function that returns whether an index matches the nth-check.
  * @example
  *
@@ -33,13 +33,13 @@ export function compile(
      *
      * `b < 0` here as we subtracted 1 from `b` above.
      */
-    if (b < 0 && a <= 0) return boolbase.falseFunc;
+    if (b < 0 && a <= 0) return falseFunc;
 
     // When `a` is in the range -1..1, it matches any element (so only `b` is checked).
     if (a === -1) return (index) => index <= b;
     if (a === 0) return (index) => index === b;
     // When `b <= 0` and `a === 1`, they match any element.
-    if (a === 1) return b < 0 ? boolbase.trueFunc : (index) => index >= b;
+    if (a === 1) return b < 0 ? trueFunc : (index) => index >= b;
 
     /*
      * Otherwise, modulo can be used to check if there is a match.
@@ -60,7 +60,7 @@ export function compile(
  *
  * If the sequence has an end, the returned function will return `null` after
  * the last index in the sequence.
- * @param parsed A tuple [a, b], as returned by `parse`.
+ * @param parsed - A tuple [a, b], as returned by `parse`.
  * @returns A function that produces a sequence of indices.
  * @example <caption>Always increasing (2n+3)</caption>
  *
@@ -104,12 +104,13 @@ export function generate(parsed: [a: number, b: number]): () => number | null {
         };
     }
 
-    if (a === 0)
+    if (a === 0) {
         return b < 0
             ? // There are no result — always return `null`
               () => null
             : // Return `b` exactly once
               () => (n++ === 0 ? b : null);
+    }
 
     if (b < 0) {
         b += a * Math.ceil(-b / a);
