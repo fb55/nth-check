@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { invalid, valid } from "./__fixtures__/rules.js";
 import { parse } from "./parse.js";
 

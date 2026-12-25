@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { valid } from "./__fixtures__/rules.js";
 import nthCheck, { compile, generate, sequence } from "./index.js";
 
