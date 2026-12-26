@@ -4,6 +4,7 @@ export const valid: [string, [number, number]][] = [
     ["3", [0, 3]],
     ["5", [0, 5]],
     [" 1 ", [0, 1]],
+    ["\t2n+3\r\n\f", [2, 3]],
     [" 5 ", [0, 5]],
     ["+2n + 1", [2, 1]],
     ["-1", [0, -1]],
@@ -54,4 +55,14 @@ export const invalid = [
     "n1",
     "1n1",
     "n 3",
+
+    /*
+     * Only CSS whitespace (space, tab, LF, CR, FF) may surround a formula;
+     * other characters `String#trim` removes are not whitespace in CSS
+     */
+    "\u{B}2n+3",
+    "\u{A0}2n+3",
+    "2n+3\u{A0}",
+    "\u{2003}odd",
+    "\u{FEFF}2n+3",
 ];

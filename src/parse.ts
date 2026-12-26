@@ -13,7 +13,25 @@ const NINE = "9".charCodeAt(0);
  * @example nthCheck.parse("2n+3"); // returns [2, 3]
  */
 export function parse(formula: string): [a: number, b: number] {
-    formula = formula.trim().toLowerCase();
+    /*
+     * Only CSS whitespace is trimmed: `String#trim` also removes characters
+     * such as U+000B, U+00A0 and U+FEFF, which are not whitespace in CSS and
+     * make the formula invalid, as they do inside it (see `skipWhitespace`).
+     */
+    /*
+     * Scan in from both ends instead of using a trimming regex, whose
+     * trailing alternative backtracks quadratically on long interior
+     * whitespace runs (e.g. "2n" + " ".repeat(40000) + "+1").
+     */
+    let start = 0;
+    let end = formula.length;
+    while (start < end && whitespace.has(formula.charCodeAt(start))) {
+        start++;
+    }
+    while (end > start && whitespace.has(formula.charCodeAt(end - 1))) {
+        end--;
+    }
+    formula = formula.slice(start, end).toLowerCase();
 
     switch (formula) {
         case "even": {
