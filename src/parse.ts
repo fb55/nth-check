@@ -29,7 +29,7 @@ export function parse(formula: string): [a: number, b: number] {
     let index = 0;
 
     let a = 0;
-    let sign = readSign();
+    let sign: number | null = readSign() ?? 1;
     let number = readNumber();
 
     if (index < formula.length && formula.charAt(index) === "n") {
@@ -40,11 +40,6 @@ export function parse(formula: string): [a: number, b: number] {
 
         if (index < formula.length) {
             // The sign before `B` is mandatory: a signless integer is invalid.
-            const signChar = formula.charAt(index);
-            if (signChar !== "+" && signChar !== "-") {
-                throw new Error(`n-th rule couldn't be parsed ('${formula}')`);
-            }
-
             sign = readSign();
             skipWhitespace();
             number = readNumber();
@@ -54,7 +49,7 @@ export function parse(formula: string): [a: number, b: number] {
     }
 
     // Throw if there is anything else
-    if (number === null || index < formula.length) {
+    if (number === null || sign === null || index < formula.length) {
         throw new Error(`n-th rule couldn't be parsed ('${formula}')`);
     }
 
@@ -68,11 +63,11 @@ export function parse(formula: string): [a: number, b: number] {
             }
             case "+": {
                 index++;
-                break;
+                return 1;
             }
         }
 
-        return 1;
+        return null;
     }
 
     function readNumber() {
