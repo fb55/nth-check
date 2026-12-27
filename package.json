@@ -22,9 +22,7 @@
         "url": "https://github.com/fb55/nth-check?sponsor=1"
     },
     "files": [
-        "dist",
-        "src",
-        "!**/*.spec.ts"
+        "dist"
     ],
     "type": "module",
     "sideEffects": false,
