@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { valid } from "./__fixtures__/rules.js";
 import nthCheck, { compile, generate, sequence } from "./index.js";
 
@@ -7,9 +8,10 @@ const valueArray = Array.from({ length: 2e3 }, (_, index) => index);
 /**
  * Iterate through all possible values. This is adapted from qwery,
  * and uses a more intuitive way to process all elements.
- * @param rule A tuple [a, b] representing an nth-rule, as returned by `parse`.
- * @param rule."0" The `a` value from the tuple.
- * @param rule."1" The `b` value from the tuple.
+ * @param rule - A tuple [a, b] representing an nth-rule, as returned by `parse`.
+ * @param rule."0" - The `a` value from the tuple.
+ * @param rule."1" - The `b` value from the tuple.
+ * @returns The values that match the rule.
  */
 function slowNth([a, b]: [number, number]): number[] {
     if (a === 0 && b > 0) return [b - 1];
@@ -61,6 +63,7 @@ describe("generate", () => {
                 // Should pass the check iff `i` is the next value.
                 expect(value === index).toBe(check(index));
 
+                // oxlint-disable-next-line vitest/no-conditional-in-test -- Only a matching index moves the generator on.
                 if (value === index) {
                     value = gen();
                 }
@@ -83,13 +86,13 @@ describe("generate", () => {
 
         expect(gen()).toBe(0);
         expect(gen()).toBe(1);
-        expect(gen()).toBe(null);
+        expect(gen()).toBeNull();
     });
 
     it("should not produce any values for `-n`", () => {
         const gen = generate([-1, 0]);
 
-        expect(gen()).toBe(null);
+        expect(gen()).toBeNull();
     });
 
     it("should parse selectors with `sequence`", () => {
@@ -98,6 +101,6 @@ describe("generate", () => {
         expect(gen()).toBe(0);
         expect(gen()).toBe(2);
         expect(gen()).toBe(4);
-        expect(gen()).toBe(null);
+        expect(gen()).toBeNull();
     });
 });
