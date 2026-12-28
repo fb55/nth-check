@@ -5,6 +5,9 @@ const whitespace = new Set([9, 10, 12, 13, 32]);
 const ZERO = "0".charCodeAt(0);
 const NINE = "9".charCodeAt(0);
 
+// Browsers store the step and the offset as 32-bit integers and clamp to that range.
+const MAX_INTEGER = 2 ** 31 - 1;
+
 /**
  * Parses an expression.
  * @param formula - CSS nth-formula to parse.
@@ -85,7 +88,7 @@ export function parse(formula: string): [a: number, b: number] {
         }
 
         // Return `null` if we didn't read anything.
-        return index === start ? null : value;
+        return index === start ? null : Math.min(value, MAX_INTEGER);
     }
 
     function skipWhitespace() {
