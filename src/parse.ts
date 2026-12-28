@@ -5,7 +5,7 @@ const whitespace = new Set([9, 10, 12, 13, 32]);
 const ZERO = "0".charCodeAt(0);
 const NINE = "9".charCodeAt(0);
 
-// Browsers store the step and the offset as 32-bit integers and clamp to that range.
+// Limit the magnitude before applying the sign so parsed coefficients stay finite.
 const MAX_INTEGER = 2 ** 31 - 1;
 
 /**
