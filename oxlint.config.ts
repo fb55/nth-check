@@ -187,8 +187,6 @@ export default defineConfig({
         // The type-aware rule below also accepts functions that return a promise.
         "require-await": "off",
         "typescript/require-await": "error",
-        // Rules and options are grouped by topic, not sorted.
-        ...off("sort-keys"),
         // Contradicts oxfmt, which sorts the imports.
         ...off("sort-imports"),
         // The public API is named exports, declared where they are defined.
@@ -228,6 +226,11 @@ export default defineConfig({
             // The parser compares UTF-16 code units with ASCII characters.
             files: ["src/parse.ts"],
             rules: { "unicorn/prefer-code-point": "off" },
+        },
+        {
+            files: ["*.config.ts"],
+            // Rules and options are grouped by topic, not sorted.
+            rules: off("sort-keys"),
         },
     ],
 });
