@@ -10,7 +10,7 @@ const NINE = "9".charCodeAt(0);
  * @param formula - CSS nth-formula to parse.
  * @throws {Error} An `Error` if parsing fails.
  * @returns An array containing the integer step size and the integer offset of the nth rule.
- * @example nthCheck.parse("2n+3"); // returns [2, 3]
+ * @example parse("2n+3"); // returns [2, 3]
  */
 export function parse(formula: string): [a: number, b: number] {
     /*

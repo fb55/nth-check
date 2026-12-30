@@ -8,7 +8,7 @@ import { falseFunc, trueFunc } from "boolbase";
  * @example
  *
  * ```js
- * const check = nthCheck.compile([2, 3]);
+ * const check = compile([2, 3]);
  *
  * check(0); // `false`
  * check(1); // `false`
@@ -65,19 +65,19 @@ export function compile(
  * @example <caption>Always increasing (2n+3)</caption>
  *
  * ```js
- * const gen = nthCheck.generate([2, 3])
+ * const gen = generate([2, 3])
  *
- * gen() // `1`
- * gen() // `3`
- * gen() // `5`
+ * gen() // `2`
+ * gen() // `4`
+ * gen() // `6`
  * gen() // `8`
- * gen() // `11`
+ * gen() // `10`
  * ```
- * @example <caption>With end value (-2n+10)</caption>
+ * @example <caption>With end value (-2n+5)</caption>
  *
  * ```js
  *
- * const gen = nthCheck.generate([-2, 5]);
+ * const gen = generate([-2, 5]);
  *
  * gen() // 0
  * gen() // 2

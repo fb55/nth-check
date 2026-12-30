@@ -11,7 +11,7 @@ This module can be used to parse & compile nth-checks, as they are found in CSS 
 ### API
 
 ```js
-import nthCheck, { parse, compile } from "nth-check";
+import nthCheck, { parse, compile, generate, sequence } from "nth-check";
 ```
 
 ##### `nthCheck(formula)`
@@ -73,19 +73,19 @@ If the sequence has an end, the returned function will return `null` after the l
 **Example:** An always increasing sequence
 
 ```js
-const gen = nthCheck.generate([2, 3]);
+const gen = generate([2, 3]);
 
-gen(); // `1`
-gen(); // `3`
-gen(); // `5`
+gen(); // `2`
+gen(); // `4`
+gen(); // `6`
 gen(); // `8`
-gen(); // `11`
+gen(); // `10`
 ```
 
 **Example:** With an end value
 
 ```js
-const gen = nthCheck.generate([-2, 5]);
+const gen = generate([-2, 5]);
 
 gen(); // 0
 gen(); // 2
@@ -100,19 +100,19 @@ Parses and compiles a formula to a generator that produces a sequence of indices
 **Example:** An always increasing sequence
 
 ```js
-const gen = nthCheck.sequence("2n+3");
+const gen = sequence("2n+3");
 
-gen(); // `1`
-gen(); // `3`
-gen(); // `5`
+gen(); // `2`
+gen(); // `4`
+gen(); // `6`
 gen(); // `8`
-gen(); // `11`
+gen(); // `10`
 ```
 
 **Example:** With an end value
 
 ```js
-const gen = nthCheck.sequence("-2n+5");
+const gen = sequence("-2n+5");
 
 gen(); // 0
 gen(); // 2

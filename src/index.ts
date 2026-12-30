@@ -36,19 +36,19 @@ export default function nthCheck(formula: string): (index: number) => boolean {
  * @example <caption>Always increasing</caption>
  *
  * ```js
- * const gen = nthCheck.sequence('2n+3')
+ * const gen = sequence('2n+3')
  *
- * gen() // `1`
- * gen() // `3`
- * gen() // `5`
+ * gen() // `2`
+ * gen() // `4`
+ * gen() // `6`
  * gen() // `8`
- * gen() // `11`
+ * gen() // `10`
  * ```
  * @example <caption>With end value</caption>
  *
  * ```js
  *
- * const gen = nthCheck.sequence('-2n+5');
+ * const gen = sequence('-2n+5');
  *
  * gen() // 0
  * gen() // 2
