@@ -48,6 +48,7 @@ describe("parse", () => {
     });
 });
 
+// oxlint-disable-next-line max-lines-per-function -- The tests of one function.
 describe("generate", () => {
     it("should return a function", () => {
         expect(generate([1, 2])).toBeInstanceOf(Function);
