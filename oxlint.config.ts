@@ -190,7 +190,11 @@ export default defineConfig({
         // Contradicts oxfmt, which sorts the imports.
         ...off("sort-imports"),
         // The public API is named exports, declared where they are defined.
-        ...off("import/no-named-export", "import/group-exports"),
+        ...off(
+            "import/no-named-export",
+            "import/prefer-default-export",
+            "import/group-exports",
+        ),
         // TypeScript declares types for parameters and returns.
         ...off("jsdoc/require-param-type", "jsdoc/require-returns-type"),
         // Keep existing parameter types.

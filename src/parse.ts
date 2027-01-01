@@ -12,7 +12,7 @@ const NINE = "9".charCodeAt(0);
  * @returns An array containing the integer step size and the integer offset of the nth rule.
  * @example parse("2n+3"); // returns [2, 3]
  */
-// oxlint-disable-next-line import/prefer-default-export, max-lines-per-function, max-statements -- The package exports `parse` by name, and it reads the formula in one pass.
+// oxlint-disable-next-line max-lines-per-function, max-statements -- It reads the formula in one pass.
 export function parse(formula: string): [a: number, b: number] {
     /*
      * Trim only CSS whitespace: `String#trim` also strips U+000B, U+00A0 and
