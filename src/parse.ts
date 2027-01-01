@@ -5,6 +5,9 @@ const whitespace = new Set([9, 10, 12, 13, 32]);
 const ZERO = "0".charCodeAt(0);
 const NINE = "9".charCodeAt(0);
 
+// Limit the magnitude before applying the sign so parsed coefficients stay finite.
+const MAX_INTEGER = 2 ** 31 - 1;
+
 /**
  * Parses an expression.
  * @param formula - CSS nth-formula to parse.
@@ -97,7 +100,7 @@ export function parse(formula: string): [a: number, b: number] {
         }
 
         // Return `null` if we didn't read anything.
-        return index === start ? null : value;
+        return index === start ? null : Math.min(value, MAX_INTEGER);
     }
 
     function skipWhitespace() {
