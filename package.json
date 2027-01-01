@@ -1,6 +1,6 @@
 {
     "name": "nth-check",
-    "version": "3.0.1",
+    "version": "3.0.2",
     "description": "Parses and compiles CSS nth-checks to highly optimized functions.",
     "keywords": [
         "css",
