@@ -48,6 +48,27 @@ describe("parse", () => {
     });
 });
 
+describe("numbers too large for a double", () => {
+    const huge = "9".repeat(310);
+
+    it.each([
+        [`-2n+${huge}`, [0, 2, 4], [0, 2, 4]],
+        [`2n-${huge}`, [0, 2, 4], [0, 2, 4]],
+        [`${huge}n+1`, [0], [0, 2 ** 31 - 1, 2 ** 32 - 2]],
+        [`-${huge}n+5`, [4], [4, null, null]],
+    ])(
+        "should match and generate the right indices (%#)",
+        (rule, matched, generated) => {
+            const gen = sequence(rule);
+
+            expect([0, 1, 2, 3, 4].filter(nthCheck(rule))).toStrictEqual(
+                matched,
+            );
+            expect([gen(), gen(), gen()]).toStrictEqual(generated);
+        },
+    );
+});
+
 // oxlint-disable-next-line max-lines-per-function -- The tests of one function.
 describe("generate", () => {
     it("should return a function", () => {
