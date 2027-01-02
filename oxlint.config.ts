@@ -1,3 +1,4 @@
+// oxlint-disable-next-line import/no-nodejs-modules -- The configuration runs in Node.js.
 import { builtinModules } from "node:module";
 
 import { defineConfig } from "oxlint";
@@ -181,21 +182,15 @@ export default defineConfig({
         ...off("no-magic-numbers", "id-length"),
         // `generate`'s functions return `null` after the last index.
         ...off("unicorn/no-null"),
-        // Modern syntax and the runtime's features are fine.
-        ...off("no-ternary", "import/no-nodejs-modules"),
-        // Use the type-aware rule so returning an existing promise also counts.
+        // Contradicts unicorn/prefer-ternary.
+        ...off("no-ternary"),
+        // The type-aware rule below also accepts functions that return a promise.
         "require-await": "off",
         "typescript/require-await": "error",
-        // Sizes, and orders that do not follow the code's structure.
+        // Contradicts oxfmt, which sorts the imports.
+        ...off("sort-imports"),
+        // The public API is named exports, declared where they are defined.
         ...off(
-            "max-statements",
-            "max-lines-per-function",
-            "sort-keys",
-            "no-inline-comments",
-        ),
-        // Oxfmt orders imports. Leave export order and module structure to each file.
-        ...off(
-            "sort-imports",
             "import/no-named-export",
             "import/prefer-default-export",
             "import/group-exports",
@@ -204,12 +199,12 @@ export default defineConfig({
         ...off("jsdoc/require-param-type", "jsdoc/require-returns-type"),
         // Keep existing parameter types.
         ...off("typescript/prefer-readonly-parameter-types"),
-        // Keep Vitest's explicit imports and direct assertions.
-        ...off(
-            "vitest/prefer-expect-assertions",
-            "vitest/no-importing-vitest-globals",
-            "vitest/prefer-describe-function-title",
-        ),
+        // Would add `expect.assertions()` to every test.
+        ...off("vitest/prefer-expect-assertions"),
+        // Contradicts vitest/prefer-importing-vitest-globals.
+        ...off("vitest/no-importing-vitest-globals"),
+        // Contradicts vitest/valid-title.
+        ...off("vitest/prefer-describe-function-title"),
     },
     overrides: [
         {
@@ -217,7 +212,6 @@ export default defineConfig({
             files: ["src/**/*.ts"],
             excludeFiles: ["**/*.spec.ts"],
             rules: {
-                "import/no-nodejs-modules": "error",
                 "no-restricted-imports": [
                     "error",
                     {
@@ -236,6 +230,11 @@ export default defineConfig({
             // The parser compares UTF-16 code units with ASCII characters.
             files: ["src/parse.ts"],
             rules: { "unicorn/prefer-code-point": "off" },
+        },
+        {
+            files: ["*.config.ts"],
+            // Rules and options are grouped by topic, not sorted.
+            rules: off("sort-keys"),
         },
     ],
 });

@@ -15,6 +15,7 @@ const MAX_INTEGER = 2 ** 31 - 1;
  * @returns An array containing the integer step size and the integer offset of the nth rule.
  * @example parse("2n+3"); // returns [2, 3]
  */
+// oxlint-disable-next-line max-lines-per-function, max-statements -- It reads the formula in one pass.
 export function parse(formula: string): [a: number, b: number] {
     /*
      * Trim only CSS whitespace: `String#trim` also strips U+000B, U+00A0 and

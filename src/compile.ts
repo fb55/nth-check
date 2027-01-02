@@ -85,6 +85,7 @@ export function compile(
  * gen() // null
  * ```
  */
+// oxlint-disable-next-line max-statements -- Two over the limit, for the three kinds of sequences.
 export function generate(parsed: [a: number, b: number]): () => number | null {
     const a = parsed[0];
     // Subtract 1 from `b`, to convert from one- to zero-indexed.
@@ -105,11 +106,8 @@ export function generate(parsed: [a: number, b: number]): () => number | null {
     }
 
     if (a === 0) {
-        return b < 0
-            ? // There are no result — always return `null`
-              () => null
-            : // Return `b` exactly once
-              () => (n++ === 0 ? b : null);
+        // Without a result, always return `null`. Otherwise, return `b` exactly once.
+        return b < 0 ? () => null : () => (n++ === 0 ? b : null);
     }
 
     if (b < 0) {
